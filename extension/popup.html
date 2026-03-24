@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 360px;
+      font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 15px;
+      color: #e94560;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 .logo { font-size: 20px; }
+    .status-bar {
+      background: #16213e;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .status-bar .label {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .status-bar .value {
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .server-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #555;
+    }
+    .dot.online { background: #4ecca3; }
+    .dot.offline { background: #e94560; }
+    .progress-container {
+      display: none;
+      margin-bottom: 12px;
+    }
+    .progress-container.active { display: block; }
+    .progress-bar {
+      height: 6px;
+      background: #16213e;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #e94560, #4ecca3);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+    .progress-text {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e94560, #c23152);
+      color: white;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:disabled {
+      background: #333;
+      color: #666;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #16213e;
+      color: #4ecca3;
+      border: 1px solid #4ecca3;
+    }
+    .btn-secondary:hover { background: #1a2744; }
+    .upload-area {
+      display: none;
+      border: 2px dashed #333;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .upload-area.active { display: block; }
+    .upload-area:hover { border-color: #4ecca3; }
+    .upload-area p { font-size: 12px; color: #888; }
+    input[type="file"] { display: none; }
+    .error {
+      background: #2d1525;
+      border: 1px solid #e94560;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      color: #e94560;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .error.active { display: block; }
+    .info {
+      font-size: 11px;
+      color: #666;
+      margin-top: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1><span class="logo">字</span> JP Transcript Generator</h1>
+
+  <div class="status-bar">
+    <div class="label">Server Status</div>
+    <div class="value server-status">
+      <span class="dot" id="serverDot"></span>
+      <span id="serverText">Checking...</span>
+    </div>
+  </div>
+
+  <div class="error" id="errorBox"></div>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="label">Transcription Progress</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">Preparing...</div>
+  </div>
+
+  <button class="btn btn-primary" id="transcribeBtn" disabled>
+    Generate Japanese Subtitles
+  </button>
+
+  <button class="btn btn-secondary" id="uploadToggle">
+    Upload Audio File
+  </button>
+
+  <div class="upload-area" id="uploadArea">
+    <p>Click or drag audio file here<br>(mp3, wav, m4a, ogg)</p>
+    <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac">
+  </div>
+
+  <div class="info">Runs locally on your machine. No data sent to the cloud.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

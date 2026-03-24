@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  server:
+    build: ./server
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./server/audio_cache:/app/audio_cache
+      - ./server/vtt_cache:/app/vtt_cache
+    environment:
+      - WHISPER_MODEL=small
+      - WHISPER_DEVICE=auto
+      - WHISPER_COMPUTE_TYPE=auto
+    restart: unless-stopped

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.db
+server.log
+server/audio_cache/
+server/vtt_cache/
+*.zip
+.env
